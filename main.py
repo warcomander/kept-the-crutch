@@ -58,6 +58,11 @@ def validate(entry: str) -> str:
         raise ValueError("entry must be the elevator's own excuse")
     if entry.count(" I ") + entry.count("I ") < 2:
         raise ValueError("entry lost the elevator's first-person voice")
+    # The precise habit count is the middle-pack science this line
+    # is built on; a vague "many times" would sink it, so the
+    # digit count itself is gated, not just the token above.
+    if sum(ch.isdigit() for ch in entry) != 5:
+        raise ValueError("entry lost its precise floors-and-count digits")
     return entry
 
 
